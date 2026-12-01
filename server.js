@@ -28,7 +28,7 @@ db.exec(`
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public'));
+app.use(express.static(__dirname));
 app.use(session({
   secret: process.env.SESSION_SECRET || 'secret',
   resave: false,
@@ -117,9 +117,9 @@ app.post('/api/admin/logout', (req, res) => {
 });
 
 // Pages
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-app.get('/status', (req, res) => res.sendFile(path.join(__dirname, 'public', 'status.html')));
-app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/status', (req, res) => res.sendFile(path.join(__dirname, 'status.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
