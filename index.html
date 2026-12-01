@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngong Hills Youth Trip 2026 | FGCK Central Zone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-green-900 text-white">
+    <div class="max-w-lg mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 border-2 border-yellow-400 rounded-lg flex items-center justify-center font-bold text-yellow-400">FG</div>
+        <div>
+          <p class="font-bold leading-tight">FGCK CENTRAL<br>ZONE<br>YOUTH MINISTRY</p>
+        </div>
+      </div>
+      <p class="text-sm text-right opacity-90">Faith · Fellowship ·<br>Adventure</p>
+    </div>
+  </header>
+
+  <!-- Hero with hills background -->
+  <section class="relative text-white bg-cover bg-center" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Ngong_Hills.jpg/1280px-Ngong_Hills.jpg');">
+    <div class="absolute inset-0 bg-green-900/80"></div>
+    <div class="relative max-w-lg mx-auto px-4 py-16">
+      <p class="text-yellow-300 text-sm tracking-widest mb-2">ONE DAY · ONE JOURNEY · ONE FELLOWSHIP</p>
+      <h1 class="text-4xl font-bold leading-tight">NGONG HILLS<br>YOUTH TRIP 2026</h1>
+      <p class="mt-4 text-green-100">
+        Step away from the routine, enjoy God's creation and make unforgettable memories with the FGCK Central Zone youth family.
+      </p>
+      <div class="mt-6">
+        <span class="text-4xl font-bold">KSh 2,100</span>
+        <span class="text-lg opacity-80"> / person</span>
+      </div>
+      <p class="mt-2 text-green-200">Sunday, 20 December 2026</p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <button onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-semibold py-3 px-6 rounded-xl text-center">
+          Register for the trip →
+        </button>
+        <a href="#details" class="border border-white/40 hover:bg-white/10 text-white font-medium py-3 px-6 rounded-xl text-center">
+          View trip details
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trip details card -->
+  <section id="details" class="max-w-lg mx-auto px-4 -mt-8">
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-2xl font-bold">Your day at Ngong Hills</h2>
+      <p class="text-gray-600 mt-2">Breakfast | Lunch | Entrance fee | Transport — everything you need for a memorable day is included in one registration fee.</p>
+
+      <div class="mt-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-800 font-bold">20</div>
+          <div>
+            <p class="font-semibold">Trip date</p>
+            <p class="text-gray-600 text-sm">Sunday, 20 December 2026</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">📍</div>
+          <div>
+            <p class="font-semibold">Destination</p>
+            <p class="text-gray-600 text-sm">Ngong Hills, Kenya</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+  <section id="register" class="max-w-lg mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-2xl font-bold">Register your place</h2>
+      <p class="text-gray-600 mt-1 text-sm">Fill in your details to reserve your spot.</p>
+
+      <div class="flex gap-2 mt-4 bg-gray-100 p-1 rounded-xl">
+        <button type="button" id="tabAdult" class="flex-1 py-2 rounded-lg text-sm font-medium bg-white shadow">Adult / Youth (18+)</button>
+        <button type="button" id="tabTeen" class="flex-1 py-2 rounded-lg text-sm font-medium">Teen (13–17)</button>
+      </div>
+
+      <form id="regForm" class="mt-6 space-y-4">
+        <input type="hidden" name="reg_type" id="regType" value="adult">
+
+        <div>
+          <label class="block text-sm font-medium">Participant's full name *</label>
+          <input type="text" name="full_name" required placeholder="Full name" class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-600 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium">Age (optional)</label>
+          <input type="number" name="age" placeholder="Your age" min="13" max="50" class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-600 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium">Participant's phone number *</label>
+          <input type="tel" name="phone" required placeholder="07XX XXX XXX" class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-600 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium">Church / youth group (optional)</label>
+          <input type="text" name="group" placeholder="Your group" class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-600 outline-none">
+        </div>
+
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4 text-sm">
+          <p class="font-semibold text-green-800 mb-1">How to pay</p>
+          <p>Pay to <strong>Till Number: 1957220</strong></p>
+          <p class="mt-1">Minimum deposit: KSh 50. Use your name or registration reference as the account.</p>
+          <p class="mt-1 text-xs text-green-700">After paying, send the M-Pesa message to 0705878395 or 0718833469 for confirmation.</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium">Amount you plan to pay now (KSh)</label>
+          <input type="number" name="amount" min="50" max="2100" value="100" class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-600 outline-none">
+        </div>
+
+        <label class="flex items-start gap-3 text-sm">
+          <input type="checkbox" required class="mt-1">
+          <span>I confirm that the information provided is accurate.</span>
+        </label>
+
+        <button type="submit" class="w-full bg-green-800 hover:bg-green-900 text-white font-semibold py-3 rounded-xl">
+          Complete registration
+        </button>
+      </form>
+
+      <div id="message" class="mt-4 hidden text-center p-4 rounded-xl text-sm"></div>
+    </div>
+  </section>
+
+  <!-- Already registered -->
+  <section class="max-w-lg mx-auto px-4 pb-10">
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-2xl font-bold">Already registered?</h2>
+      <p class="text-gray-600 text-sm mt-1">Check your registration or get payment instructions again.</p>
+      <a href="/status" class="mt-5 block w-full bg-green-800 text-white text-center font-semibold py-3 rounded-xl">
+        Check my registration
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-900 text-white py-8">
+    <div class="max-w-lg mx-auto px-4 text-sm">
+      <div class="flex justify-between">
+        <div>
+          <p class="font-bold">FGCK CENTRAL ZONE</p>
+          <p class="opacity-80">Ngong Hills Youth Trip 2026</p>
+        </div>
+        <div class="text-right">
+          <p>Registration support</p>
+          <p class="font-semibold">0705878395 / 0718833469</p>
+        </div>
+      </div>
+      <p class="mt-4 opacity-70">Till Number: 1957220 · 20 December 2026 · KSh 2,100 per person</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('tabAdult').onclick = () => {
+      document.getElementById('regType').value = 'adult';
+      document.getElementById('tabAdult').classList.add('bg-white', 'shadow');
+      document.getElementById('tabTeen').classList.remove('bg-white', 'shadow');
+    };
+    document.getElementById('tabTeen').onclick = () => {
+      document.getElementById('regType').value = 'teen';
+      document.getElementById('tabTeen').classList.add('bg-white', 'shadow');
+      document.getElementById('tabAdult').classList.remove('bg-white', 'shadow');
+    };
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('message');
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+
+        msg.classList.remove('hidden');
+        if (result.success) {
+          msg.className = 'mt-4 text-center p-4 rounded-xl text-sm bg-green-100 text-green-800';
+          msg.innerHTML = `✅ Registration successful!<br>Your reference: <strong>FGCK-${result.registrationId}</strong><br><br>Pay to Till <strong>1957220</strong> and send the confirmation to the support numbers.`;
+          e.target.reset();
+        } else {
+          msg.className = 'mt-4 text-center p-4 rounded-xl text-sm bg-red-100 text-red-800';
+          msg.textContent = result.error || 'Something went wrong';
+        }
+      } catch (err) {
+        msg.classList.remove('hidden');
+        msg.className = 'mt-4 text-center p-4 rounded-xl text-sm bg-red-100 text-red-800';
+        msg.textContent = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

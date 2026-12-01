@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Balance - Ngong Hills Hike</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-lg mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h1 class="text-xl font-bold text-center text-green-800 mb-6">Check Your Registration</h1>
+
+      <div class="mb-6">
+        <label class="block text-sm font-medium">Enter your M-Pesa Phone Number</label>
+        <div class="flex gap-2 mt-1">
+          <input type="tel" id="phoneInput" placeholder="07XXXXXXXX" class="flex-1 border rounded-lg px-4 py-2">
+          <button onclick="checkStatus()" class="bg-green-600 text-white px-5 py-2 rounded-lg">Check</button>
+        </div>
+      </div>
+
+      <div id="results"></div>
+      <p class="text-center mt-6"><a href="/" class="text-green-700 underline">← Back to Registration</a></p>
+    </div>
+  </div>
+
+  <script>
+    async function checkStatus() {
+      const phone = document.getElementById('phoneInput').value;
+      if (!phone) return alert('Enter phone number');
+
+      const res = await fetch(`/api/status/${phone}`);
+      const data = await res.json();
+      const container = document.getElementById('results');
+
+      if (data.length === 0) {
+        container.innerHTML = '<p class="text-red-600 text-center">No registration found for this number.</p>';
+        return;
+      }
+
+      container.innerHTML = data.map(r => {
+        const balance = r.total_due - r.amount_paid;
+        const statusColor = r.status === 'fully_paid' ? 'text-green-600' : 'text-orange-600';
+        return `
+          <div class="border rounded-xl p-5 mb-4">
+            <p><strong>${r.full_name}</strong></p>
+            <p class="text-sm text-gray-600">ID: ${r.id} • ${new Date(r.created_at).toLocaleDateString()}</p>
+            <p class="mt-2">Paid: <strong>KES ${r.amount_paid.toLocaleString()}</strong> / 2,100</p>
+            <p class="${statusColor} font-medium">Balance: KES ${balance.toLocaleString()} • ${r.status.replace('_', ' ')}</p>
+            ${balance > 0 ? `
+              <div class="mt-4 flex gap-2">
+                <input type="number" id="payAmt${r.id}" min="100" max="${balance}" value="${Math.min(500, balance)}" class="border rounded px-3 py-1 w-28">
+                <button onclick="payBalance(${r.id})" class="bg-green-600 text-white px-4 py-1 rounded">Pay Now</button>
+              </div>
+            ` : '<p class="mt-2 text-green-700 font-medium">✓ Fully paid. See you at the hike!</p>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function payBalance(id) {
+      const amount = document.getElementById(`payAmt${id}`).value;
+      const res = await fetch('/api/pay-balance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ registrationId: id, amount })
+      });
+      const result = await res.json();
+      alert(result.message || result.error);
+    }
+  </script>
+</body>
+</html>

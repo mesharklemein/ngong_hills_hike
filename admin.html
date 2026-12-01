@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Ngong Hills Hike</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+  <div class="max-w-6xl mx-auto">
+    <div id="loginBox" class="max-w-sm mx-auto bg-white p-8 rounded-xl shadow">
+      <h1 class="text-xl font-bold mb-4 text-center">Admin Login</h1>
+      <input type="password" id="adminPass" placeholder="Password" class="w-full border rounded-lg px-4 py-2 mb-4">
+      <button onclick="login()" class="w-full bg-green-600 text-white py-2 rounded-lg">Login</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-green-800">Registrations – Ngong Hills Hike</h1>
+        <button onclick="logout()" class="text-red-600">Logout</button>
+      </div>
+      <div class="bg-white rounded-xl shadow overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-green-50">
+            <tr>
+              <th class="p-3 text-left">ID</th>
+              <th class="p-3 text-left">Name</th>
+              <th class="p-3 text-left">Phone</th>
+              <th class="p-3 text-left">Paid</th>
+              <th class="p-3 text-left">Balance</th>
+              <th class="p-3 text-left">Status</th>
+              <th class="p-3 text-left">Date</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: document.getElementById('adminPass').value })
+      });
+      if (res.ok) {
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        loadData();
+      } else {
+        alert('Wrong password');
+      }
+    }
+
+    async function loadData() {
+      const res = await fetch('/api/admin/registrations');
+      const data = await res.json();
+      document.getElementById('tableBody').innerHTML = data.map(r => `
+        <tr class="border-t">
+          <td class="p-3">${r.id}</td>
+          <td class="p-3">${r.full_name}</td>
+          <td class="p-3">${r.phone}</td>
+          <td class="p-3">KES ${r.amount_paid.toLocaleString()}</td>
+          <td class="p-3">KES ${(r.total_due - r.amount_paid).toLocaleString()}</td>
+          <td class="p-3"><span class="px-2 py-1 rounded text-xs ${r.status === 'fully_paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">${r.status}</span></td>
+          <td class="p-3">${new Date(r.created_at).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function logout() {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      location.reload();
+    }
+  </script>
+</body>
+</html>
