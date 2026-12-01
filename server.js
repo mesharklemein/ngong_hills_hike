@@ -44,7 +44,6 @@ function formatPhone(phone) {
   return phone;
 }
 
-// Register
 app.post('/api/register', (req, res) => {
   try {
     const { full_name, phone, email, age, group, reg_type, amount } = req.body;
@@ -81,7 +80,6 @@ app.post('/api/register', (req, res) => {
   }
 });
 
-// Check status by phone
 app.get('/api/status/:phone', (req, res) => {
   const phone = formatPhone(req.params.phone);
   const rows = db.prepare(`
@@ -91,7 +89,6 @@ app.get('/api/status/:phone', (req, res) => {
   res.json(rows);
 });
 
-// Admin routes
 function requireAdmin(req, res, next) {
   if (req.session.isAdmin) return next();
   res.status(401).json({ error: 'Unauthorized' });
@@ -116,7 +113,6 @@ app.post('/api/admin/logout', (req, res) => {
   res.json({ success: true });
 });
 
-// Pages
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/status', (req, res) => res.sendFile(path.join(__dirname, 'status.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
